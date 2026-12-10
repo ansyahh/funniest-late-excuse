@@ -39,6 +39,8 @@ def _check_line(line: str) -> list[str]:
     # file must also fit the 200-character gate.
     if len(line) + 1 > MAX_CHARS:
         problems.append("line plus trailing newline exceeds the 200 limit")
+    if "  " in line or "\t" in line:
+        problems.append("line must use single spaces only (tight wording)")
     # The line must actually be an excuse for being late (judge
     # criterion 1): it names the reason I could not leave on time.
     if "bed" not in line.lower():
